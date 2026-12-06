@@ -1,88 +1,249 @@
-import matplotlib.pyplot as plt
+import os
+import plotly.graph_objects as go
 from models import ClockNode
 
+
 class CTSVisualizer:
-    """Модуль отрисовки топологии сгенерированного дерева синхронизации."""
-    
+    """Модуль интерактивной HTML-отрисовки топологии сгенерированного дерева синхронизации."""
+
     def __init__(self, chip_width: float, chip_height: float):
         self.chip_width = chip_width
         self.chip_height = chip_height
 
-    def plot_tree(self, root: ClockNode, save_path: str = "data/clock_tree.png"):
+    def plot_tree(
+        self,
+        root: ClockNode,
+        save_path: str = "data/clock_tree.html",
+        delays: dict | None = None,
+    ):
         """
-        Строит двумерный график дерева синхронизации и сохраняет его в файл.
-        Включает подписи идентификаторов для всех элементов: источников, буферов и терминалов.
+        Строит двумерный интерактивный график дерева синхронизации (с Манхэттенской
+        трассировкой проводов) и сохраняет его в автономный HTML-файл.
         """
-        # ГАРАНТИЯ ОБНОВЛЕНИЯ: Очищаем старые фигуры и оси перед каждым новым построением
-        plt.clf()
-        plt.cla()
-        
-        plt.figure(figsize=(10, 10))
-        plt.title("Визуализация дерева синхронизации (Clock Tree Topology)", fontsize=14, fontweight='bold')
-        
-        # Настройка границ кристалла
-        plt.xlim(-50, self.chip_width + 50)
-        plt.ylim(-50, self.chip_height + 50)
-        plt.axhline(0, color='black', lw=1, ls='--')
-        plt.axhline(self.chip_height, color='black', lw=1, ls='--')
-        plt.axvline(0, color='black', lw=1, ls='--')
-        plt.axvline(self.chip_width, color='black', lw=1, ls='--')
-        
-        # Списки для группировки объектов (чтобы нарисовать их одним вызовом с общей легендой)
-        sources_x, sources_y = [], []
-        buffers_x, buffers_y = [], []
-        sinks_x, sinks_y = [], []
+        fig = go.Figure()
 
-        # Рекурсивная функция для отрисовки линий связи и сбора координат узлов
-        def draw_edges(node: ClockNode):
+        # 1. Границы кристалла (пунктирный прямоугольник, как в оригинале)
+        fig.add_shape(
+            type="rect",
+            x0=0,
+            y0=0,
+            x1=self.chip_width,
+            y1=self.chip_height,
+            line=dict(color="black", width=1.5, dash="dash"),
+            fillcolor="rgba(250, 250, 252, 0.5)",
+            layer="below",
+        )
+
+        # Списки для проводов (обычных и удлинённых snaking)
+        wire_x, wire_y = [], []
+        snaked_x, snaked_y = [], []
+
+        # Списки узлов по категориям
+        sources, buffers, branches, sinks = [], [], [], []
+
+        def traverse(node: ClockNode):
             if node.node_type == "source":
-                sources_x.append(node.x)
-                sources_y.append(node.y)
-                # Подпись для источника (крупный красный шрифт, чуть выше маркера)
-                plt.text(node.x, node.y + 8, node.id, color='red', fontsize=10, 
-                         fontweight='bold', ha='center', va='bottom', zorder=7)
-                
-            elif node.node_type in ["buffer", "branch"]:
-                buffers_x.append(node.x)
-                buffers_y.append(node.y)
-                # Подпись для буферов/бранчей (зеленый аккуратный шрифт, чуть сбоку-сверху)
-                label_color = 'darkgreen' if node.node_type == "buffer" else "olive"
-                plt.text(node.x + 4, node.y + 4, node.id, color=label_color, fontsize=6, 
-                         fontweight='semibold', ha='left', va='bottom', zorder=7)
-                
+                sources.append(node)
+            elif node.node_type == "buffer":
+                buffers.append(node)
+            elif node.node_type == "branch":
+                branches.append(node)
             elif node.node_type == "sink":
-                sinks_x.append(node.x)
-                sinks_y.append(node.y)
-                # Добавляем подпись для терминалов (мелкий синий шрифт, снизу-слева от маркера)
-                plt.text(node.x - 3, node.y - 3, node.id, color='darkblue', fontsize=5, 
-                         alpha=0.8, ha='right', va='top', zorder=7)
+                sinks.append(node)
 
             for child in node.children:
-                # Рисуем Манхэттенский провод (сначала по X, потом по Y)
-                plt.plot([node.x, child.x], [node.y, node.y], color='gray', alpha=0.6, lw=1.5)
-                plt.plot([child.x, child.x], [node.y, child.y], color='gray', alpha=0.6, lw=1.5)
-                
-                # Рекурсивно идем к детям
-                draw_edges(child)
+                # Проверяем, было ли применено удлинение провода (wire snaking)
+                manhattan = abs(child.x - node.x) + abs(child.y - node.y)
+                wire_len = getattr(child, "wire_length_to_parent", manhattan)
+                is_snaked = wire_len > manhattan + 1e-6
 
-        # Запуск обхода и отрисовки связей
-        draw_edges(root)
+                # Манхэттенский провод: сначала по X, затем по Y
+                seg_x = [node.x, child.x, child.x, None]
+                seg_y = [node.y, node.y, child.y, None]
 
-        # Отрисовка узлов поверх линий
-        if sinks_x:
-            plt.scatter(sinks_x, sinks_y, color='blue', marker='s', s=10, label='Sinks (Терминалы)', zorder=4)
-        if buffers_x:
-            plt.scatter(buffers_x, buffers_y, color='green', marker='^', s=30, label='Buffers / Branch (Буферы)', zorder=5)
-        if sources_x:
-            plt.scatter(sources_x, sources_y, color='red', marker='o', s=50, label='Clock Source (Корень)', zorder=6)
+                if is_snaked:
+                    snaked_x.extend(seg_x)
+                    snaked_y.extend(seg_y)
+                else:
+                    wire_x.extend(seg_x)
+                    wire_y.extend(seg_y)
 
-        plt.xlabel("Координата X", fontsize=12)
-        plt.ylabel("Координата Y", fontsize=12)
-        plt.grid(True, linestyle=':', alpha=0.5)
-        plt.legend(loc='upper right', fontsize=11)
-        plt.gca().set_aspect('equal', adjustable='box')
+                traverse(child)
 
-        # Сохранение графика (перезаписывает старый файл актуальными данными)
-        plt.savefig(save_path, dpi=300, bbox_inches='tight')
-        plt.close()
-        print(f"-> График топологии дерева успешно сохранен по пути: {save_path}")
+        traverse(root)
+
+        # 2. Отрисовка обычных Манхэттенских проводов
+        if wire_x:
+            fig.add_trace(
+                go.Scatter(
+                    x=wire_x,
+                    y=wire_y,
+                    mode="lines",
+                    line=dict(color="rgba(128, 128, 128, 0.6)", width=1.5),
+                    hoverinfo="skip",
+                    name="Провода (Manhattan)",
+                )
+            )
+
+        # 3. Отрисовка удлинённых проводов (Wire Snaking) — если они есть
+        if snaked_x:
+            fig.add_trace(
+                go.Scatter(
+                    x=snaked_x,
+                    y=snaked_y,
+                    mode="lines",
+                    line=dict(color="rgba(229, 57, 53, 0.85)", width=2, dash="dot"),
+                    hoverinfo="skip",
+                    name="Провода (Wire Snaking)",
+                )
+            )
+
+        # Формирование текста всплывающей подсказки при наведении
+        def make_hover(n: ClockNode) -> str:
+            info = [
+                f"<b>{n.id}</b> ({n.node_type})",
+                f"Координаты: ({n.x}, {n.y})",
+            ]
+            b_type = getattr(n, "buffer_type", None)
+            if b_type:
+                b_name = getattr(b_type, "name", b_type)
+                info.append(f"Тип буфера: {b_name}")
+            if delays and n.id in delays:
+                info.append(f"Задержка: <b>{delays[n.id]:.4f} нс</b>")
+            w_len = getattr(n, "wire_length_to_parent", 0.0)
+            if w_len > 0:
+                info.append(f"Длина провода от родителя: {w_len:.2f}")
+            return "<br>".join(info)
+
+        # Показываем постоянные текстовые подписи на графике только если узлов не слишком много,
+        # чтобы не загромождать test_hard / test_stress (при наведении подписи есть всегда)
+        total_nodes = len(sources) + len(buffers) + len(branches) + len(sinks)
+        show_labels = total_nodes <= 150
+
+        # 4. Sinks (Терминалы)
+        if sinks:
+            has_delays = bool(delays) and any(s.id in delays for s in sinks)
+            marker_style = dict(size=7, symbol="square", line=dict(width=0.5, color="darkblue"))
+
+            if has_delays:
+                sink_delays = [delays.get(s.id, 0.0) for s in sinks]
+                marker_style.update(
+                    color=sink_delays,
+                    colorscale="Viridis",
+                    showscale=True,
+                    colorbar=dict(title="Задержка (нс)", x=1.02),
+                )
+            else:
+                marker_style["color"] = "blue"
+
+            fig.add_trace(
+                go.Scatter(
+                    x=[s.x for s in sinks],
+                    y=[s.y for s in sinks],
+                    mode="markers+text" if show_labels else "markers",
+                    text=[s.id for s in sinks] if show_labels else None,
+                    textposition="bottom left",
+                    textfont=dict(size=8, color="darkblue"),
+                    marker=marker_style,
+                    hovertext=[make_hover(s) for s in sinks],
+                    hoverinfo="text",
+                    name=f"Sinks (Терминалы: {len(sinks)})",
+                )
+            )
+
+        # 5. Branch-узлы (точки ветвления без буфера, если есть)
+        if branches:
+            fig.add_trace(
+                go.Scatter(
+                    x=[b.x for b in branches],
+                    y=[b.y for b in branches],
+                    mode="markers+text" if show_labels else "markers",
+                    text=[b.id for b in branches] if show_labels else None,
+                    textposition="top right",
+                    textfont=dict(size=8, color="olive"),
+                    marker=dict(size=8, color="olive", symbol="diamond"),
+                    hovertext=[make_hover(b) for b in branches],
+                    hoverinfo="text",
+                    name=f"Branch (Ветвления: {len(branches)})",
+                )
+            )
+
+        # 6. Buffers (Буферы)
+        if buffers:
+            fig.add_trace(
+                go.Scatter(
+                    x=[b.x for b in buffers],
+                    y=[b.y for b in buffers],
+                    mode="markers+text" if show_labels else "markers",
+                    text=[b.id for b in buffers] if show_labels else None,
+                    textposition="top right",
+                    textfont=dict(size=9, color="darkgreen"),
+                    marker=dict(size=10, color="green", symbol="triangle-up"),
+                    hovertext=[make_hover(b) for b in buffers],
+                    hoverinfo="text",
+                    name=f"Buffers (Буферы: {len(buffers)})",
+                )
+            )
+
+        # 7. Clock Source (Корень)
+        if sources:
+            fig.add_trace(
+                go.Scatter(
+                    x=[src.x for src in sources],
+                    y=[src.y for src in sources],
+                    mode="markers+text",
+                    text=[src.id for src in sources],
+                    textposition="top center",
+                    textfont=dict(size=12, color="red"),
+                    marker=dict(size=13, color="red", symbol="circle"),
+                    hovertext=[make_hover(src) for src in sources],
+                    hoverinfo="text",
+                    name="Clock Source (Корень)",
+                )
+            )
+
+        # Настройка осей и макета (эквивалент plt.xlim(-50, width + 50) и aspect='equal')
+        fig.update_layout(
+            title=dict(
+                text="<b>Визуализация дерева синхронизации (Clock Tree Topology)</b>",
+                x=0.5,
+                font=dict(size=16),
+            ),
+            xaxis=dict(
+                title="Координата X",
+                range=[-50, self.chip_width + 50],
+                showgrid=True,
+                gridcolor="rgba(200, 200, 200, 0.5)",
+                gridwidth=1,
+                zeroline=False,
+            ),
+            yaxis=dict(
+                title="Координата Y",
+                range=[-50, self.chip_height + 50],
+                scaleanchor="x",
+                scaleratio=1,
+                showgrid=True,
+                gridcolor="rgba(200, 200, 200, 0.5)",
+                gridwidth=1,
+                zeroline=False,
+            ),
+            template="plotly_white",
+            hovermode="closest",
+            legend=dict(
+                yanchor="top",
+                y=0.99,
+                xanchor="left",
+                x=0.01,
+                bgcolor="rgba(255, 255, 255, 0.85)",
+                bordercolor="lightgray",
+                borderwidth=1,
+            ),
+        )
+
+        if save_path.endswith(".png"):
+            save_path = save_path[:-4] + ".html"
+
+        os.makedirs(os.path.dirname(os.path.abspath(save_path)), exist_ok=True)
+        # include_plotlyjs="cdn" делает HTML лёгким; замените на True для открытия без интернета
+        fig.write_html(save_path, include_plotlyjs="cdn")
+        print(f"-> Интерактивный график топологии дерева успешно сохранен по пути: {save_path}")

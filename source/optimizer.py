@@ -4,6 +4,7 @@ from models import ClockNode, WireModel, BufferType
 from delay_calc import DelayCalculator, OHM_FF_TO_NS
 
 _EPS = 1e-12
+SNAKE_MIN_GAIN = 0.01   # минимальное относительное улучшение J для принятия змеевика
 
 
 class CTSOptimizer:
@@ -20,8 +21,13 @@ class CTSOptimizer:
     Если выбраны и delay-метрика, и мощность:  J = delay_weight * D/D0 + power_weight * P/P0
     (D0, P0 — значения до оптимизации). Если выбран один тип метрики — J = эта метрика.
 
+    Если среди целей две delay-метрики (min_skew и min_delay), вторичная входит в J с весом
+    delay_weight : power_weight (основная : вторичная), т.е. 0.9 : 0.1 по умолчанию.
+
     Ходы оптимизации (принимаются, только если J уменьшилась):
       1. смена типа буфера (кроме buffer_selection = "uniform");
+      1б. удаление лишнего буфера (flatten): его дети подключаются к родителю, если не
+         превышен max_fanout. Снижает задержку и мощность; уровни дерева сокращаются.
       2. змеевик (wire snaking) на быстрых ветвях — если min_skew входит в цели
          (objective или secondary): при основной цели skew — по снижению J,
          при вторичной — по снижению skew без ухудшения max_delay.
@@ -50,10 +56,14 @@ class CTSOptimizer:
         self.snaking_allowed = bool(tree_params.get("snaking_allowed", True))
         self.snake_limit = float(tree_params.get("wire_snaking_limit", 0.2))
 
+        self.max_fanout = int(tree_params.get("max_fanout", 4))
+
         # Какие метрики входят в J
         objectives = [o for o in (self.objective, self.secondary) if o]
         delay_objs = [o for o in objectives if o in ("min_skew", "min_delay")]
         self.delay_metric: Optional[str] = delay_objs[0] if delay_objs else None  # приоритет у objective
+        # вторая delay-метрика (например, min_delay при основной min_skew) — раньше игнорировалась
+        self.delay_metric2: Optional[str] = delay_objs[1] if len(delay_objs) > 1 else None
         self.use_power = "min_power" in objectives
         # min_skew может быть и основной, и вторичной целью: если он указан в любой
         # из целей, оптимизатор дополнительно целится в skew_target (см. _accept_snake).
@@ -71,6 +81,7 @@ class CTSOptimizer:
         self._nodes: List[ClockNode] = []
         self._buffer_nodes: List[ClockNode] = []
         self._ref_d = 1.0
+        self._ref_d2 = 1.0
         self._ref_p = 1.0
         self.last_delays: Dict[str, float] = {}
 
@@ -80,6 +91,7 @@ class CTSOptimizer:
         self.iterations = 0
         self.buffers_resized = 0
         self.edges_snaked = 0
+        self.buffers_removed = 0
         # True, если целевой skew уже был достигнут и оптимизация не запускалась
         self.target_met_before_opt = False
 
@@ -95,11 +107,20 @@ class CTSOptimizer:
             "power": self.calc.total_capacitance(root),
         }
 
+    @staticmethod
+    def _metric(name: Optional[str], m: Dict[str, float]) -> float:
+        return m["max_delay"] if name == "min_delay" else m["skew"]
+
     def _delay_term(self, m: Dict[str, float]) -> float:
-        return m["max_delay"] if self.delay_metric == "min_delay" else m["skew"]
+        return self._metric(self.delay_metric, m)
 
     def _cost(self, m: Dict[str, float]) -> float:
         d = self._delay_term(m) / self._ref_d if self.delay_metric else 0.0
+        if self.delay_metric2:
+            # две delay-метрики: основная и вторичная в пропорции delay_weight : power_weight
+            w1 = self.delay_weight / ((self.delay_weight + self.power_weight) or 1.0)
+            d2 = self._metric(self.delay_metric2, m) / self._ref_d2
+            return w1 * d + (1.0 - w1) * d2
         p = m["power"] / self._ref_p if self.use_power else 0.0
         if self.delay_metric and self.use_power:
             return self.delay_weight * d + self.power_weight * p
@@ -110,7 +131,9 @@ class CTSOptimizer:
         return m["skew"] if self.delay_metric == "min_skew" else self._cost(m)
 
     def _skew_goal_reached(self, m: Dict[str, float]) -> bool:
-        return self.delay_metric == "min_skew" and m["skew"] <= self.skew_target
+        # досрочная остановка только когда skew — основная цель; иначе она прервала бы
+        # оптимизацию основной цели (min_delay / min_power) при вторичном min_skew
+        return self.objective == "min_skew" and m["skew"] <= self.skew_target
 
     def _accept_snake(self, m: Dict[str, float], m2: Dict[str, float],
                       cost: float, c2: float) -> bool:
@@ -119,7 +142,8 @@ class CTSOptimizer:
         Если skew — вторичная цель, принимаем, когда выигрыш по skew больше проигрыша
         по основной задержке (max_delay): так приоритет objective в J сохраняется."""
         if self.delay_metric == "min_skew":
-            return c2 < cost - _EPS
+            # змеевик увеличивает ёмкость (мощность): берём его, только если J улучшилась заметно (>1%)
+            return c2 < cost - max(_EPS, SNAKE_MIN_GAIN * abs(cost))
         d_skew = m["skew"] - m2["skew"]
         d_delay = m2["max_delay"] - m["max_delay"]
         return d_skew > _EPS and d_delay <= d_skew
@@ -139,7 +163,7 @@ class CTSOptimizer:
             return self.last_delays, 0.0
 
         # Целевой skew уже достигнут — оптимизация не требуется.
-        if self.skew_is_goal and m["skew"] <= self.skew_target:
+        if self.objective == "min_skew" and m["skew"] <= self.skew_target:
             self.target_met_before_opt = True
             return self.last_delays, m["skew"]
 
@@ -147,6 +171,9 @@ class CTSOptimizer:
         self._ref_d = m["skew"] if (self.delay_metric == "min_skew" and m["skew"] > _EPS) else (
             m["max_delay"] if self.delay_metric == "min_delay" and m["max_delay"] > _EPS else 1.0)
         self._ref_p = m["power"] if m["power"] > _EPS else 1.0
+        if self.delay_metric2:
+            v2 = self._metric(self.delay_metric2, m)
+            self._ref_d2 = v2 if v2 > _EPS else 1.0
 
         if self._skew_goal_reached(m):
             return self.last_delays, m["skew"]
@@ -165,6 +192,15 @@ class CTSOptimizer:
                 if changed:
                     accepted = True
                     self.buffers_resized += changed
+
+            # Ход 1б: удаление лишних буферов
+            if self._buffer_nodes:
+                removed = self._flatten_pass(root, cost)
+                m = self._evaluate(root)
+                cost = self._cost(m)
+                if removed:
+                    accepted = True
+                    self.buffers_removed += removed
 
             # Ход 2: змеевик — если skew входит в цели оптимизации и не достигнут
             if self.snaking_allowed and self.skew_is_goal and m["skew"] > self.skew_target:
@@ -212,6 +248,51 @@ class CTSOptimizer:
     def _restore_snakes(self, snap: List[float]):
         for n, v in zip(self._nodes, snap):
             n.snake_length = v
+
+    # ----------------------------------------------------------------- flatten
+    def _flatten_pass(self, root: ClockNode, cost: float) -> int:
+        """
+        Пробует убрать каждый буфер: его дети становятся детьми его родителя. Допустимо, если
+        fanout родителя не превысит max_fanout. Идём снизу вверх (листовые буферы первыми).
+        Принимается, если J уменьшилась; если skew входит в цели, он не должен выйти за skew_target.
+        """
+        def depth(n: ClockNode) -> int:
+            d = 0
+            while n.parent is not None:
+                n, d = n.parent, d + 1
+            return d
+
+        removed = 0
+        m_now = self._evaluate(root)
+        for v in sorted(self._buffer_nodes, key=depth, reverse=True):
+            p = v.parent
+            if p is None or v not in p.children:
+                continue
+            if len(p.children) - 1 + len(v.children) > self.max_fanout:
+                continue
+            kids = list(v.children)
+            old_children = list(p.children)
+            old_snakes = [k.snake_length for k in kids]
+            idx = old_children.index(v)
+            p.children = old_children[:idx] + kids + old_children[idx + 1:]
+            for k in kids:
+                k.parent = p
+                k.snake_length = 0.0
+            m_new = self._evaluate(root)
+            c_new = self._cost(m_new)
+            skew_ok = (not self.skew_is_goal) or m_new["skew"] <= max(m_now["skew"], self.skew_target)
+            if c_new < cost - _EPS and skew_ok:
+                cost, m_now = c_new, m_new
+                v.children, v.parent = [], None      # узел отсоединён от дерева
+                removed += 1
+            else:
+                p.children = old_children
+                for k, sn in zip(kids, old_snakes):
+                    k.parent, k.snake_length = v, sn
+        if removed:
+            self._collect_nodes(root)               # структура изменилась
+        self._evaluate(root)
+        return removed
 
     # ----------------------------------------------------------------- resizing
     def _resize_pass(self, root: ClockNode, cost: float) -> int:

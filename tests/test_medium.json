@@ -16,386 +16,386 @@
   "sinks": [
     {
       "id": "S1",
-      "x": 1700.0,
-      "y": 1090.0,
+      "x": 1420.0,
+      "y": 1410.0,
       "pin_id": "S1_PIN",
-      "capacitance": 3.1,
+      "capacitance": 3.0,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S2",
-      "x": 480.0,
-      "y": 1870.0,
+      "x": 1710.0,
+      "y": 820.0,
       "pin_id": "S2_PIN",
-      "capacitance": 4.7,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S3",
-      "x": 1280.0,
-      "y": 1880.0,
-      "pin_id": "S3_PIN",
-      "capacitance": 2.3,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S4",
-      "x": 820.0,
-      "y": 1580.0,
-      "pin_id": "S4_PIN",
-      "capacitance": 4.9,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S5",
-      "x": 220.0,
-      "y": 1300.0,
-      "pin_id": "S5_PIN",
-      "capacitance": 3.3,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S6",
-      "x": 1770.0,
-      "y": 1060.0,
-      "pin_id": "S6_PIN",
-      "capacitance": 2.0,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S7",
-      "x": 1100.0,
-      "y": 1990.0,
-      "pin_id": "S7_PIN",
-      "capacitance": 5.2,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S8",
-      "x": 1010.0,
-      "y": 690.0,
-      "pin_id": "S8_PIN",
-      "capacitance": 3.4,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S9",
-      "x": 1600.0,
-      "y": 880.0,
-      "pin_id": "S9_PIN",
-      "capacitance": 3.7,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S10",
-      "x": 1980.0,
-      "y": 1290.0,
-      "pin_id": "S10_PIN",
       "capacitance": 5.4,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
-      "id": "S11",
-      "x": 1590.0,
-      "y": 520.0,
-      "pin_id": "S11_PIN",
-      "capacitance": 2.7,
+      "id": "S3",
+      "x": 460.0,
+      "y": 700.0,
+      "pin_id": "S3_PIN",
+      "capacitance": 4.8,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
-      "id": "S12",
-      "x": 100.0,
-      "y": 680.0,
-      "pin_id": "S12_PIN",
-      "capacitance": 2.6,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S13",
-      "x": 630.0,
-      "y": 410.0,
-      "pin_id": "S13_PIN",
-      "capacitance": 3.1,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S14",
-      "x": 400.0,
-      "y": 770.0,
-      "pin_id": "S14_PIN",
+      "id": "S4",
+      "x": 1560.0,
+      "y": 110.0,
+      "pin_id": "S4_PIN",
       "capacitance": 3.9,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
-      "id": "S15",
-      "x": 1540.0,
-      "y": 420.0,
-      "pin_id": "S15_PIN",
-      "capacitance": 5.2,
+      "id": "S5",
+      "x": 130.0,
+      "y": 660.0,
+      "pin_id": "S5_PIN",
+      "capacitance": 2.9,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
-      "id": "S16",
-      "x": 1020.0,
-      "y": 510.0,
-      "pin_id": "S16_PIN",
-      "capacitance": 3.8,
+      "id": "S6",
+      "x": 1150.0,
+      "y": 1860.0,
+      "pin_id": "S6_PIN",
+      "capacitance": 5.7,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
-      "id": "S17",
-      "x": 560.0,
-      "y": 370.0,
-      "pin_id": "S17_PIN",
-      "capacitance": 2.8,
+      "id": "S7",
+      "x": 200.0,
+      "y": 1590.0,
+      "pin_id": "S7_PIN",
+      "capacitance": 4.2,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
-      "id": "S18",
-      "x": 1800.0,
-      "y": 1920.0,
-      "pin_id": "S18_PIN",
+      "id": "S8",
+      "x": 80.0,
+      "y": 870.0,
+      "pin_id": "S8_PIN",
+      "capacitance": 2.3,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S9",
+      "x": 1960.0,
+      "y": 1760.0,
+      "pin_id": "S9_PIN",
+      "capacitance": 3.1,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S10",
+      "x": 1510.0,
+      "y": 1180.0,
+      "pin_id": "S10_PIN",
+      "capacitance": 3.5,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S11",
+      "x": 1500.0,
+      "y": 1020.0,
+      "pin_id": "S11_PIN",
+      "capacitance": 3.7,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S12",
+      "x": 570.0,
+      "y": 1120.0,
+      "pin_id": "S12_PIN",
+      "capacitance": 2.5,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S13",
+      "x": 530.0,
+      "y": 1100.0,
+      "pin_id": "S13_PIN",
       "capacitance": 3.6,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
+      "id": "S14",
+      "x": 1150.0,
+      "y": 1890.0,
+      "pin_id": "S14_PIN",
+      "capacitance": 2.6,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S15",
+      "x": 1380.0,
+      "y": 500.0,
+      "pin_id": "S15_PIN",
+      "capacitance": 5.8,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S16",
+      "x": 1480.0,
+      "y": 1940.0,
+      "pin_id": "S16_PIN",
+      "capacitance": 4.4,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S17",
+      "x": 250.0,
+      "y": 1560.0,
+      "pin_id": "S17_PIN",
+      "capacitance": 2.2,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S18",
+      "x": 700.0,
+      "y": 190.0,
+      "pin_id": "S18_PIN",
+      "capacitance": 3.3,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
       "id": "S19",
-      "x": 470.0,
-      "y": 60.0,
+      "x": 1650.0,
+      "y": 540.0,
       "pin_id": "S19_PIN",
-      "capacitance": 5.6,
+      "capacitance": 2.9,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S20",
-      "x": 1730.0,
-      "y": 1590.0,
+      "x": 490.0,
+      "y": 900.0,
       "pin_id": "S20_PIN",
-      "capacitance": 2.7,
+      "capacitance": 5.3,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S21",
-      "x": 1900.0,
-      "y": 160.0,
+      "x": 390.0,
+      "y": 1770.0,
       "pin_id": "S21_PIN",
-      "capacitance": 4.5,
+      "capacitance": 2.5,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S22",
       "x": 1560.0,
-      "y": 1520.0,
+      "y": 1000.0,
       "pin_id": "S22_PIN",
-      "capacitance": 2.7,
+      "capacitance": 5.8,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S23",
-      "x": 1770.0,
-      "y": 860.0,
+      "x": 1470.0,
+      "y": 80.0,
       "pin_id": "S23_PIN",
-      "capacitance": 3.8,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S24",
-      "x": 1110.0,
-      "y": 300.0,
-      "pin_id": "S24_PIN",
-      "capacitance": 3.4,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S25",
-      "x": 1990.0,
-      "y": 650.0,
-      "pin_id": "S25_PIN",
-      "capacitance": 3.5,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S26",
-      "x": 1290.0,
-      "y": 150.0,
-      "pin_id": "S26_PIN",
-      "capacitance": 5.7,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S27",
-      "x": 750.0,
-      "y": 1880.0,
-      "pin_id": "S27_PIN",
-      "capacitance": 5.7,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S28",
-      "x": 750.0,
-      "y": 940.0,
-      "pin_id": "S28_PIN",
-      "capacitance": 3.3,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S29",
-      "x": 1920.0,
-      "y": 1210.0,
-      "pin_id": "S29_PIN",
       "capacitance": 4.9,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
-      "id": "S30",
-      "x": 1110.0,
-      "y": 1910.0,
-      "pin_id": "S30_PIN",
-      "capacitance": 2.5,
+      "id": "S24",
+      "x": 320.0,
+      "y": 1350.0,
+      "pin_id": "S24_PIN",
+      "capacitance": 3.2,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
-      "id": "S31",
-      "x": 450.0,
-      "y": 1440.0,
-      "pin_id": "S31_PIN",
-      "capacitance": 4.0,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S32",
-      "x": 850.0,
-      "y": 2000.0,
-      "pin_id": "S32_PIN",
-      "capacitance": 3.9,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S33",
-      "x": 1170.0,
-      "y": 1260.0,
-      "pin_id": "S33_PIN",
+      "id": "S25",
+      "x": 1700.0,
+      "y": 1680.0,
+      "pin_id": "S25_PIN",
       "capacitance": 2.3,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
-      "id": "S34",
-      "x": 800.0,
-      "y": 970.0,
-      "pin_id": "S34_PIN",
-      "capacitance": 3.0,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S35",
-      "x": 20.0,
-      "y": 70.0,
-      "pin_id": "S35_PIN",
-      "capacitance": 5.1,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S36",
-      "x": 1230.0,
-      "y": 1520.0,
-      "pin_id": "S36_PIN",
-      "capacitance": 5.2,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S37",
-      "x": 1930.0,
-      "y": 1680.0,
-      "pin_id": "S37_PIN",
+      "id": "S26",
+      "x": 980.0,
+      "y": 1840.0,
+      "pin_id": "S26_PIN",
       "capacitance": 4.2,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
-      "id": "S38",
-      "x": 550.0,
-      "y": 450.0,
-      "pin_id": "S38_PIN",
-      "capacitance": 5.6,
+      "id": "S27",
+      "x": 1950.0,
+      "y": 230.0,
+      "pin_id": "S27_PIN",
+      "capacitance": 5.4,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
-      "id": "S39",
-      "x": 650.0,
-      "y": 850.0,
-      "pin_id": "S39_PIN",
-      "capacitance": 5.9,
+      "id": "S28",
+      "x": 470.0,
+      "y": 1650.0,
+      "pin_id": "S28_PIN",
+      "capacitance": 3.5,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
-      "id": "S40",
-      "x": 770.0,
-      "y": 1430.0,
-      "pin_id": "S40_PIN",
-      "capacitance": 2.2,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S41",
-      "x": 1670.0,
-      "y": 1470.0,
-      "pin_id": "S41_PIN",
-      "capacitance": 2.6,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S42",
-      "x": 660.0,
-      "y": 150.0,
-      "pin_id": "S42_PIN",
+      "id": "S29",
+      "x": 1480.0,
+      "y": 410.0,
+      "pin_id": "S29_PIN",
       "capacitance": 4.7,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
+      "id": "S30",
+      "x": 1570.0,
+      "y": 1920.0,
+      "pin_id": "S30_PIN",
+      "capacitance": 3.7,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S31",
+      "x": 1760.0,
+      "y": 1480.0,
+      "pin_id": "S31_PIN",
+      "capacitance": 5.2,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S32",
+      "x": 810.0,
+      "y": 1010.0,
+      "pin_id": "S32_PIN",
+      "capacitance": 4.4,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S33",
+      "x": 1900.0,
+      "y": 1110.0,
+      "pin_id": "S33_PIN",
+      "capacitance": 2.6,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S34",
+      "x": 590.0,
+      "y": 1780.0,
+      "pin_id": "S34_PIN",
+      "capacitance": 5.6,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S35",
+      "x": 950.0,
+      "y": 1980.0,
+      "pin_id": "S35_PIN",
+      "capacitance": 2.7,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S36",
+      "x": 1710.0,
+      "y": 680.0,
+      "pin_id": "S36_PIN",
+      "capacitance": 3.1,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S37",
+      "x": 0.0,
+      "y": 320.0,
+      "pin_id": "S37_PIN",
+      "capacitance": 4.4,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S38",
+      "x": 1540.0,
+      "y": 800.0,
+      "pin_id": "S38_PIN",
+      "capacitance": 2.8,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S39",
+      "x": 1900.0,
+      "y": 1560.0,
+      "pin_id": "S39_PIN",
+      "capacitance": 2.3,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S40",
+      "x": 1650.0,
+      "y": 840.0,
+      "pin_id": "S40_PIN",
+      "capacitance": 2.5,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S41",
+      "x": 1430.0,
+      "y": 1550.0,
+      "pin_id": "S41_PIN",
+      "capacitance": 5.0,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S42",
+      "x": 1220.0,
+      "y": 210.0,
+      "pin_id": "S42_PIN",
+      "capacitance": 3.6,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
       "id": "S43",
-      "x": 820.0,
-      "y": 410.0,
+      "x": 1740.0,
+      "y": 1180.0,
       "pin_id": "S43_PIN",
       "capacitance": 5.9,
       "required_arrival_time": 2.5,
@@ -403,386 +403,386 @@
     },
     {
       "id": "S44",
-      "x": 1590.0,
-      "y": 810.0,
+      "x": 1510.0,
+      "y": 460.0,
       "pin_id": "S44_PIN",
-      "capacitance": 2.5,
+      "capacitance": 2.2,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S45",
-      "x": 1320.0,
-      "y": 1510.0,
-      "pin_id": "S45_PIN",
-      "capacitance": 3.2,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S46",
-      "x": 230.0,
-      "y": 900.0,
-      "pin_id": "S46_PIN",
-      "capacitance": 2.1,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S47",
-      "x": 1830.0,
+      "x": 1180.0,
       "y": 500.0,
-      "pin_id": "S47_PIN",
-      "capacitance": 5.4,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S48",
-      "x": 1810.0,
-      "y": 80.0,
-      "pin_id": "S48_PIN",
-      "capacitance": 3.8,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S49",
-      "x": 1680.0,
-      "y": 320.0,
-      "pin_id": "S49_PIN",
-      "capacitance": 3.4,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S50",
-      "x": 1590.0,
-      "y": 1140.0,
-      "pin_id": "S50_PIN",
-      "capacitance": 3.4,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S51",
-      "x": 670.0,
-      "y": 1580.0,
-      "pin_id": "S51_PIN",
-      "capacitance": 3.4,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S52",
-      "x": 70.0,
-      "y": 710.0,
-      "pin_id": "S52_PIN",
-      "capacitance": 2.9,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S53",
-      "x": 1600.0,
-      "y": 60.0,
-      "pin_id": "S53_PIN",
-      "capacitance": 6.0,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S54",
-      "x": 1950.0,
-      "y": 1900.0,
-      "pin_id": "S54_PIN",
-      "capacitance": 2.9,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S55",
-      "x": 1230.0,
-      "y": 60.0,
-      "pin_id": "S55_PIN",
+      "pin_id": "S45_PIN",
       "capacitance": 2.7,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
-      "id": "S56",
-      "x": 1430.0,
-      "y": 630.0,
-      "pin_id": "S56_PIN",
+      "id": "S46",
+      "x": 850.0,
+      "y": 830.0,
+      "pin_id": "S46_PIN",
+      "capacitance": 4.4,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S47",
+      "x": 490.0,
+      "y": 160.0,
+      "pin_id": "S47_PIN",
+      "capacitance": 4.9,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S48",
+      "x": 740.0,
+      "y": 1450.0,
+      "pin_id": "S48_PIN",
       "capacitance": 5.0,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S49",
+      "x": 310.0,
+      "y": 1110.0,
+      "pin_id": "S49_PIN",
+      "capacitance": 4.5,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S50",
+      "x": 1830.0,
+      "y": 1430.0,
+      "pin_id": "S50_PIN",
+      "capacitance": 4.7,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S51",
+      "x": 1370.0,
+      "y": 620.0,
+      "pin_id": "S51_PIN",
+      "capacitance": 5.9,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S52",
+      "x": 1080.0,
+      "y": 530.0,
+      "pin_id": "S52_PIN",
+      "capacitance": 2.8,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S53",
+      "x": 1270.0,
+      "y": 50.0,
+      "pin_id": "S53_PIN",
+      "capacitance": 3.1,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S54",
+      "x": 1190.0,
+      "y": 1070.0,
+      "pin_id": "S54_PIN",
+      "capacitance": 5.0,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S55",
+      "x": 900.0,
+      "y": 930.0,
+      "pin_id": "S55_PIN",
+      "capacitance": 3.3,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S56",
+      "x": 1570.0,
+      "y": 940.0,
+      "pin_id": "S56_PIN",
+      "capacitance": 3.5,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S57",
       "x": 1840.0,
-      "y": 730.0,
+      "y": 180.0,
       "pin_id": "S57_PIN",
-      "capacitance": 3.8,
+      "capacitance": 4.7,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S58",
-      "x": 510.0,
-      "y": 0.0,
+      "x": 1640.0,
+      "y": 1820.0,
       "pin_id": "S58_PIN",
-      "capacitance": 3.2,
+      "capacitance": 5.1,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S59",
-      "x": 260.0,
-      "y": 240.0,
+      "x": 1720.0,
+      "y": 1310.0,
       "pin_id": "S59_PIN",
-      "capacitance": 2.7,
+      "capacitance": 4.2,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S60",
-      "x": 1060.0,
-      "y": 110.0,
+      "x": 1530.0,
+      "y": 410.0,
       "pin_id": "S60_PIN",
-      "capacitance": 5.1,
+      "capacitance": 3.8,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S61",
-      "x": 150.0,
-      "y": 320.0,
+      "x": 1060.0,
+      "y": 1690.0,
       "pin_id": "S61_PIN",
-      "capacitance": 2.4,
+      "capacitance": 5.8,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S62",
-      "x": 460.0,
-      "y": 840.0,
+      "x": 1390.0,
+      "y": 1670.0,
       "pin_id": "S62_PIN",
-      "capacitance": 4.0,
+      "capacitance": 2.1,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S63",
-      "x": 1600.0,
-      "y": 1450.0,
+      "x": 1380.0,
+      "y": 220.0,
       "pin_id": "S63_PIN",
-      "capacitance": 2.5,
+      "capacitance": 3.5,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S64",
-      "x": 330.0,
-      "y": 150.0,
+      "x": 1720.0,
+      "y": 1070.0,
       "pin_id": "S64_PIN",
-      "capacitance": 2.4,
+      "capacitance": 2.9,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S65",
-      "x": 440.0,
-      "y": 770.0,
+      "x": 450.0,
+      "y": 1850.0,
       "pin_id": "S65_PIN",
-      "capacitance": 3.0,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S66",
-      "x": 1630.0,
-      "y": 1200.0,
-      "pin_id": "S66_PIN",
-      "capacitance": 4.2,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S67",
-      "x": 1440.0,
-      "y": 1810.0,
-      "pin_id": "S67_PIN",
-      "capacitance": 4.5,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S68",
-      "x": 1000.0,
-      "y": 1280.0,
-      "pin_id": "S68_PIN",
-      "capacitance": 5.2,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S69",
-      "x": 970.0,
-      "y": 680.0,
-      "pin_id": "S69_PIN",
-      "capacitance": 2.5,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S70",
-      "x": 400.0,
-      "y": 580.0,
-      "pin_id": "S70_PIN",
-      "capacitance": 5.3,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S71",
-      "x": 1800.0,
-      "y": 1410.0,
-      "pin_id": "S71_PIN",
-      "capacitance": 4.1,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S72",
-      "x": 1740.0,
-      "y": 1700.0,
-      "pin_id": "S72_PIN",
-      "capacitance": 6.0,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S73",
-      "x": 750.0,
-      "y": 80.0,
-      "pin_id": "S73_PIN",
-      "capacitance": 5.1,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S74",
-      "x": 1090.0,
-      "y": 1160.0,
-      "pin_id": "S74_PIN",
-      "capacitance": 2.3,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S75",
-      "x": 160.0,
-      "y": 380.0,
-      "pin_id": "S75_PIN",
-      "capacitance": 4.3,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S76",
-      "x": 610.0,
-      "y": 900.0,
-      "pin_id": "S76_PIN",
-      "capacitance": 3.9,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S77",
-      "x": 730.0,
-      "y": 1500.0,
-      "pin_id": "S77_PIN",
-      "capacitance": 4.4,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S78",
-      "x": 460.0,
-      "y": 80.0,
-      "pin_id": "S78_PIN",
-      "capacitance": 4.8,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S79",
-      "x": 530.0,
-      "y": 330.0,
-      "pin_id": "S79_PIN",
-      "capacitance": 2.8,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S80",
-      "x": 900.0,
-      "y": 430.0,
-      "pin_id": "S80_PIN",
-      "capacitance": 4.7,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S81",
-      "x": 920.0,
-      "y": 1340.0,
-      "pin_id": "S81_PIN",
       "capacitance": 5.9,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
-      "id": "S82",
-      "x": 1390.0,
-      "y": 1460.0,
-      "pin_id": "S82_PIN",
-      "capacitance": 4.7,
+      "id": "S66",
+      "x": 70.0,
+      "y": 490.0,
+      "pin_id": "S66_PIN",
+      "capacitance": 5.8,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
-      "id": "S83",
-      "x": 830.0,
-      "y": 950.0,
-      "pin_id": "S83_PIN",
+      "id": "S67",
+      "x": 1670.0,
+      "y": 1440.0,
+      "pin_id": "S67_PIN",
+      "capacitance": 5.0,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S68",
+      "x": 240.0,
+      "y": 1690.0,
+      "pin_id": "S68_PIN",
+      "capacitance": 4.3,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S69",
+      "x": 780.0,
+      "y": 770.0,
+      "pin_id": "S69_PIN",
+      "capacitance": 4.4,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S70",
+      "x": 430.0,
+      "y": 720.0,
+      "pin_id": "S70_PIN",
+      "capacitance": 4.5,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S71",
+      "x": 260.0,
+      "y": 1400.0,
+      "pin_id": "S71_PIN",
+      "capacitance": 4.4,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S72",
+      "x": 1210.0,
+      "y": 1120.0,
+      "pin_id": "S72_PIN",
+      "capacitance": 3.4,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S73",
+      "x": 710.0,
+      "y": 1390.0,
+      "pin_id": "S73_PIN",
+      "capacitance": 3.2,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S74",
+      "x": 860.0,
+      "y": 1910.0,
+      "pin_id": "S74_PIN",
+      "capacitance": 2.7,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S75",
+      "x": 200.0,
+      "y": 1200.0,
+      "pin_id": "S75_PIN",
       "capacitance": 4.0,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
-      "id": "S84",
-      "x": 1230.0,
-      "y": 510.0,
-      "pin_id": "S84_PIN",
-      "capacitance": 2.6,
+      "id": "S76",
+      "x": 840.0,
+      "y": 810.0,
+      "pin_id": "S76_PIN",
+      "capacitance": 2.3,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
-      "id": "S85",
-      "x": 1250.0,
-      "y": 500.0,
-      "pin_id": "S85_PIN",
+      "id": "S77",
+      "x": 1840.0,
+      "y": 890.0,
+      "pin_id": "S77_PIN",
+      "capacitance": 5.4,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S78",
+      "x": 1640.0,
+      "y": 1840.0,
+      "pin_id": "S78_PIN",
+      "capacitance": 5.9,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S79",
+      "x": 210.0,
+      "y": 1530.0,
+      "pin_id": "S79_PIN",
+      "capacitance": 3.0,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S80",
+      "x": 420.0,
+      "y": 590.0,
+      "pin_id": "S80_PIN",
+      "capacitance": 2.5,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S81",
+      "x": 260.0,
+      "y": 240.0,
+      "pin_id": "S81_PIN",
       "capacitance": 4.2,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
+      "id": "S82",
+      "x": 1590.0,
+      "y": 600.0,
+      "pin_id": "S82_PIN",
+      "capacitance": 4.1,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S83",
+      "x": 1320.0,
+      "y": 750.0,
+      "pin_id": "S83_PIN",
+      "capacitance": 3.5,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S84",
+      "x": 1110.0,
+      "y": 1740.0,
+      "pin_id": "S84_PIN",
+      "capacitance": 2.5,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S85",
+      "x": 1600.0,
+      "y": 10.0,
+      "pin_id": "S85_PIN",
+      "capacitance": 3.3,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
       "id": "S86",
-      "x": 1070.0,
-      "y": 80.0,
+      "x": 990.0,
+      "y": 1630.0,
       "pin_id": "S86_PIN",
       "capacitance": 5.2,
       "required_arrival_time": 2.5,
@@ -790,127 +790,127 @@
     },
     {
       "id": "S87",
-      "x": 1080.0,
-      "y": 1920.0,
+      "x": 1180.0,
+      "y": 430.0,
       "pin_id": "S87_PIN",
-      "capacitance": 5.6,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S88",
-      "x": 1190.0,
-      "y": 140.0,
-      "pin_id": "S88_PIN",
-      "capacitance": 4.0,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S89",
-      "x": 1490.0,
-      "y": 0.0,
-      "pin_id": "S89_PIN",
-      "capacitance": 3.3,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S90",
-      "x": 610.0,
-      "y": 1680.0,
-      "pin_id": "S90_PIN",
-      "capacitance": 4.7,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S91",
-      "x": 1320.0,
-      "y": 1800.0,
-      "pin_id": "S91_PIN",
-      "capacitance": 5.6,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S92",
-      "x": 1830.0,
-      "y": 1240.0,
-      "pin_id": "S92_PIN",
-      "capacitance": 5.5,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S93",
-      "x": 60.0,
-      "y": 1020.0,
-      "pin_id": "S93_PIN",
-      "capacitance": 2.5,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S94",
-      "x": 1300.0,
-      "y": 360.0,
-      "pin_id": "S94_PIN",
-      "capacitance": 2.7,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S95",
-      "x": 760.0,
-      "y": 1300.0,
-      "pin_id": "S95_PIN",
-      "capacitance": 3.6,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S96",
-      "x": 890.0,
-      "y": 1280.0,
-      "pin_id": "S96_PIN",
-      "capacitance": 5.8,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S97",
-      "x": 170.0,
-      "y": 1090.0,
-      "pin_id": "S97_PIN",
-      "capacitance": 2.6,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S98",
-      "x": 930.0,
-      "y": 190.0,
-      "pin_id": "S98_PIN",
-      "capacitance": 2.3,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S99",
-      "x": 680.0,
-      "y": 1790.0,
-      "pin_id": "S99_PIN",
       "capacitance": 4.8,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
+      "id": "S88",
+      "x": 260.0,
+      "y": 710.0,
+      "pin_id": "S88_PIN",
+      "capacitance": 4.9,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S89",
+      "x": 1840.0,
+      "y": 480.0,
+      "pin_id": "S89_PIN",
+      "capacitance": 2.9,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S90",
+      "x": 1080.0,
+      "y": 10.0,
+      "pin_id": "S90_PIN",
+      "capacitance": 3.9,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S91",
+      "x": 1530.0,
+      "y": 1410.0,
+      "pin_id": "S91_PIN",
+      "capacitance": 5.0,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S92",
+      "x": 40.0,
+      "y": 1940.0,
+      "pin_id": "S92_PIN",
+      "capacitance": 5.1,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S93",
+      "x": 870.0,
+      "y": 90.0,
+      "pin_id": "S93_PIN",
+      "capacitance": 2.7,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S94",
+      "x": 320.0,
+      "y": 1030.0,
+      "pin_id": "S94_PIN",
+      "capacitance": 2.9,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S95",
+      "x": 830.0,
+      "y": 430.0,
+      "pin_id": "S95_PIN",
+      "capacitance": 5.4,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S96",
+      "x": 380.0,
+      "y": 1320.0,
+      "pin_id": "S96_PIN",
+      "capacitance": 4.7,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S97",
+      "x": 550.0,
+      "y": 900.0,
+      "pin_id": "S97_PIN",
+      "capacitance": 3.4,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S98",
+      "x": 1410.0,
+      "y": 1200.0,
+      "pin_id": "S98_PIN",
+      "capacitance": 3.5,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S99",
+      "x": 1470.0,
+      "y": 1430.0,
+      "pin_id": "S99_PIN",
+      "capacitance": 3.6,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
       "id": "S100",
-      "x": 1800.0,
-      "y": 590.0,
+      "x": 390.0,
+      "y": 1660.0,
       "pin_id": "S100_PIN",
-      "capacitance": 2.4,
+      "capacitance": 3.5,
       "required_arrival_time": 2.5,
       "fixed": true
     }
@@ -952,25 +952,25 @@
   },
   "tree_params": {
     "algorithm": "median_partition",
-    "max_fanout": 6,
+    "max_fanout": 3,
     "min_sinks_for_partition": 2,
-    "max_depth": 5,
-    "partition_criterion": "balanced_count",
-    "partition_axis": "auto",
-    "median_type": "geometric_median",
+    "max_depth": 8,
+    "partition_criterion": "balanced_capacitance",
+    "partition_axis": "x",
+    "median_type": "centroid",
     "buffer_insertion": true,
-    "buffer_selection": "min_delay",
-    "min_buffer_input_cap": 0.5,
+    "buffer_selection": "uniform",
+    "min_buffer_input_cap": 0.0,
     "snaking_allowed": true,
-    "wire_snaking_limit": 0.1,
+    "wire_snaking_limit": 0.2,
     "obstacle_aware": false
   },
   "optimization": {
     "objective": "min_power",
     "secondary_objective": null,
-    "max_iterations": 20,
-    "convergence_tol": 0.001,
-    "skew_target": 0.05,
+    "max_iterations": 5,
+    "convergence_tol": 1e-05,
+    "skew_target": 0.1,
     "power_weight": 0.15,
     "delay_weight": 0.85
   }

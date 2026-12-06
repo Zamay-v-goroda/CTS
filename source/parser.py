@@ -183,6 +183,9 @@ class CTSParser:
 
         # 3. sinks (фиксированы: координаты сдвигаются только для привязки к сетке)
         seen_ids = {self.clock_source.id}
+        # Занятые узлы сетки: после округления разные терминалы могут попасть в один узел —
+        # такой терминал переносится в ближайший свободный узел (с записью в журнал)
+        occupied = {(self.clock_source.x, self.clock_source.y)}
         self.sinks = []
         for i, sd in enumerate(data["sinks"]):
             for key in ("id", "x", "y", "pin_id", "capacitance", "required_arrival_time"):
@@ -201,6 +204,9 @@ class CTSParser:
             if self.snap_terminals:
                 sk_x = self._snap_terminal(f"sink", sid, "x", sk_x)
                 sk_y = self._snap_terminal(f"sink", sid, "y", sk_y)
+                if (sk_x, sk_y) in occupied:
+                    sk_x, sk_y = self._nearest_free_node(sid, sk_x, sk_y, occupied)
+                occupied.add((sk_x, sk_y))
             sink = Sink(
                 id=sid,
                 x=sk_x,
@@ -352,6 +358,45 @@ class CTSParser:
                 f"Элемент '{entity_id}' находится вне границ кристалла! "
                 f"Координаты: ({x}, {y}), Размер кристалла: {self.chip_width}x{self.chip_height}"
             )
+
+    def _nearest_free_node(self, sink_id: str, x: float, y: float, occupied: set):
+        """
+        Ближайший (по Манхэттену) свободный узел сетки внутри кристалла.
+        Нужен, когда после округления к сетке два терминала совпали по координатам.
+        Перенос логируется в warnings.
+        """
+        g = self.grid_size
+        max_ix = int(self.chip_width // g)
+        max_iy = int(self.chip_height // g)
+        ix0, iy0 = int(round(x / g)), int(round(y / g))
+        best = None          # (манхэттен, ix, iy)
+        r = 1
+        while r <= max(max_ix, max_iy) + 1:
+            if best is not None and r > best[0]:
+                break        # дальние кольца заведомо не ближе найденного узла
+            for dx in range(-r, r + 1):
+                for dy in range(-r, r + 1):
+                    if max(abs(dx), abs(dy)) != r:
+                        continue
+                    ix, iy = ix0 + dx, iy0 + dy
+                    if not (0 <= ix <= max_ix and 0 <= iy <= max_iy):
+                        continue
+                    if (float(ix * g), float(iy * g)) in occupied:
+                        continue
+                    cand = (abs(dx) + abs(dy), ix, iy)
+                    if best is None or cand < best:
+                        best = cand
+            r += 1
+        if best is None:
+            raise ValueError(
+                f"Для sink {sink_id!r} не нашлось свободного узла сетки: все узлы кристалла заняты."
+            )
+        nx, ny = float(best[1] * g), float(best[2] * g)
+        self.warnings.append(
+            f"sink {sink_id!r}: после привязки к сетке координаты ({x}, {y}) совпали с другим терминалом, "
+            f"перенесён в ближайший свободный узел ({nx}, {ny})."
+        )
+        return nx, ny
 
     def _snap_terminal(self, what: str, entity_id: str, axis: str, value: float) -> float:
         """Округляет координату терминала к ближайшему узлу сетки и логирует сдвиг."""

@@ -86,7 +86,7 @@ def main():
     prefix = f"_{safe_name}" if safe_name else ""
     run_dir = make_run_dir(args.output_dir, safe_name)
     output_file = os.path.join(run_dir, f"output{prefix}.txt")
-    image_file = os.path.join(run_dir, f"clock_tree{prefix}.png")
+    image_file = os.path.join(run_dir, f"clock_tree{prefix}.html")
     log = RunLog(os.path.join(run_dir, f"errors{prefix}.log"))
     update_latest_link(args.output_dir, run_dir)
     print(f"-> Папка прогона: {run_dir}")
@@ -194,7 +194,7 @@ def main():
     print("[6/6] Генерация графического отчета...")
     try:
         visualizer = CTSVisualizer(parser.chip_width, parser.chip_height)
-        visualizer.plot_tree(root_node, save_path=image_file)
+        visualizer.plot_tree(root_node, save_path=image_file, delays=final_delays)
     except Exception as e:
         print(f"-> [Предупреждение] Не удалось построить график: {e}")
             

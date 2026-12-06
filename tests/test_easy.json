@@ -16,91 +16,91 @@
   "sinks": [
     {
       "id": "S1",
-      "x": 1420.0,
-      "y": 300.0,
+      "x": 680.0,
+      "y": 580.0,
       "pin_id": "S1_PIN",
-      "capacitance": 4.5,
+      "capacitance": 5.5,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S2",
-      "x": 490.0,
-      "y": 970.0,
+      "x": 270.0,
+      "y": 680.0,
       "pin_id": "S2_PIN",
-      "capacitance": 3.8,
+      "capacitance": 3.2,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S3",
-      "x": 230.0,
-      "y": 1570.0,
+      "x": 510.0,
+      "y": 1930.0,
       "pin_id": "S3_PIN",
-      "capacitance": 4.2,
+      "capacitance": 3.4,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S4",
-      "x": 1810.0,
-      "y": 360.0,
+      "x": 640.0,
+      "y": 1670.0,
       "pin_id": "S4_PIN",
-      "capacitance": 5.0,
+      "capacitance": 3.3,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S5",
-      "x": 900.0,
-      "y": 850.0,
+      "x": 1900.0,
+      "y": 540.0,
       "pin_id": "S5_PIN",
-      "capacitance": 4.2,
+      "capacitance": 4.1,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S6",
-      "x": 940.0,
-      "y": 360.0,
+      "x": 1300.0,
+      "y": 1580.0,
       "pin_id": "S6_PIN",
-      "capacitance": 4.3,
-      "required_arrival_time": 2.5,
-      "fixed": true
-    },
-    {
-      "id": "S7",
-      "x": 880.0,
-      "y": 370.0,
-      "pin_id": "S7_PIN",
       "capacitance": 5.0,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
+      "id": "S7",
+      "x": 150.0,
+      "y": 1230.0,
+      "pin_id": "S7_PIN",
+      "capacitance": 4.2,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
       "id": "S8",
-      "x": 1970.0,
-      "y": 1470.0,
+      "x": 720.0,
+      "y": 850.0,
       "pin_id": "S8_PIN",
-      "capacitance": 4.1,
+      "capacitance": 4.2,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S9",
-      "x": 1980.0,
-      "y": 1450.0,
+      "x": 920.0,
+      "y": 1810.0,
       "pin_id": "S9_PIN",
-      "capacitance": 2.8,
+      "capacitance": 5.1,
       "required_arrival_time": 2.5,
       "fixed": true
     },
     {
       "id": "S10",
-      "x": 1900.0,
-      "y": 110.0,
+      "x": 230.0,
+      "y": 140.0,
       "pin_id": "S10_PIN",
-      "capacitance": 4.1,
+      "capacitance": 2.6,
       "required_arrival_time": 2.5,
       "fixed": true
     }
@@ -142,26 +142,26 @@
   },
   "tree_params": {
     "algorithm": "median_partition",
-    "max_fanout": 3,
+    "max_fanout": 5,
     "min_sinks_for_partition": 3,
-    "max_depth": 6,
+    "max_depth": 3,
     "partition_criterion": "balanced_capacitance",
     "partition_axis": "alternate",
-    "median_type": "manhattan_median",
+    "median_type": "centroid",
     "buffer_insertion": true,
-    "buffer_selection": "min_delay",
-    "min_buffer_input_cap": 0.0,
+    "buffer_selection": "size_by_load",
+    "min_buffer_input_cap": 0.5,
     "snaking_allowed": true,
-    "wire_snaking_limit": 0.3,
+    "wire_snaking_limit": 0.5,
     "obstacle_aware": false
   },
   "optimization": {
-    "objective": "min_delay",
+    "objective": "min_skew",
     "secondary_objective": "min_power",
     "max_iterations": 10,
     "convergence_tol": 1e-05,
-    "skew_target": 0.05,
-    "power_weight": 0.18,
-    "delay_weight": 0.82
+    "skew_target": 0.1,
+    "power_weight": 0.27,
+    "delay_weight": 0.73
   }
 }
