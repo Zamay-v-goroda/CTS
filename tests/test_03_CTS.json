@@ -1,0 +1,112 @@
+{
+  "design": {
+    "chip_width": 2000,
+    "chip_height": 2000,
+    "grid_size": 10
+  },
+  "clock_source": {
+    "id": "CLK_SRC",
+    "x": 1000,
+    "y": 2000,
+    "pin_id": "CLK_PIN",
+    "input_capacitance": 0.0,
+    "fixed": true
+  },
+  "sinks": [
+    {
+      "id": "S1",
+      "x": 100,
+      "y": 100,
+      "pin_id": "S1_PIN",
+      "capacitance": 5.0,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S2",
+      "x": 1900,
+      "y": 100,
+      "pin_id": "S2_PIN",
+      "capacitance": 5.0,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S3",
+      "x": 100,
+      "y": 1900,
+      "pin_id": "S3_PIN",
+      "capacitance": 5.0,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    },
+    {
+      "id": "S4",
+      "x": 1900,
+      "y": 1900,
+      "pin_id": "S4_PIN",
+      "capacitance": 5.0,
+      "required_arrival_time": 2.5,
+      "fixed": true
+    }
+  ],
+  "buffers": [
+    {
+      "id": "BUF_STD",
+      "type": "standard",
+      "input_capacitance": 0.5,
+      "output_resistance": 50.0,
+      "intrinsic_delay": 0.15,
+      "drive_strength": 1.0,
+      "available": true
+    },
+    {
+      "id": "BUF_MID",
+      "type": "mid",
+      "input_capacitance": 1.0,
+      "output_resistance": 25.0,
+      "intrinsic_delay": 0.2,
+      "drive_strength": 2.0,
+      "available": true
+    },
+    {
+      "id": "BUF_LARGE",
+      "type": "large",
+      "input_capacitance": 2.0,
+      "output_resistance": 10.0,
+      "intrinsic_delay": 0.3,
+      "drive_strength": 4.0,
+      "available": true
+    }
+  ],
+  "wire_model": {
+    "unit_capacitance": 0.2,
+    "unit_resistance": 0.05,
+    "unit_length": 1.0,
+    "model": "elmore"
+  },
+  "tree_params": {
+    "algorithm": "median_partition",
+    "max_fanout": 4,
+    "min_sinks_for_partition": 2,
+    "max_depth": 2,
+    "partition_criterion": "balanced_capacitance",
+    "partition_axis": "auto",
+    "median_type": "geometric_median",
+    "buffer_insertion": true,
+    "buffer_selection": "size_by_load",
+    "min_buffer_input_cap": 0.5,
+    "snaking_allowed": true,
+    "wire_snaking_limit": 0.2,
+    "obstacle_aware": false
+  },
+  "optimization": {
+    "objective": "min_skew",
+    "secondary_objective": "min_power",
+    "max_iterations": 20,
+    "convergence_tol": 0.0001,
+    "skew_target": 0.0,
+    "power_weight": 0.1,
+    "delay_weight": 0.9
+  }
+}
